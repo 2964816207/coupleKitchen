@@ -1,0 +1,154 @@
+<view class="menu-page {{canOrder ? 'has-footer' : ''}}">
+  <view class="menu-toolbar" wx:if="{{activeRole === 'chef'}}">
+    <block wx:if="{{editMode}}">
+      <view class="toolbar-btn toolbar-btn-primary" bindtap="onAddCategory">+ 分类</view>
+      <view class="toolbar-btn toolbar-btn-primary" bindtap="onAddDish">+ 菜品</view>
+      <view class="toolbar-btn toolbar-btn-primary" bindtap="onToggleEdit">完成编辑</view>
+    </block>
+    <view wx:else class="toolbar-btn toolbar-btn-primary" bindtap="onToggleEdit">编辑菜单</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="menu-loading">
+    <ant-loading type="spin" color="#ff6b6b" />
+    <text class="text-muted">加载菜单中…</text>
+  </view>
+
+  <ant-empty wx:elif="{{!groupedMenu.length}}" title="暂无菜品" message="{{editMode ? '点击上方添加分类和菜品' : '请主厨先编辑菜单'}}" />
+
+  <view wx:else class="menu-layout">
+    <scroll-view class="category-side" scroll-y scroll-with-animation>
+      <view
+        wx:for="{{categories}}"
+        wx:key="_id"
+        class="category-item {{activeCategoryId === item._id ? 'active' : ''}}"
+        data-id="{{item._id}}"
+        bindtap="onCategoryTap"
+        bindlongpress="onCategoryLongPress"
+      >
+        <text>{{item.name}}</text>
+      </view>
+    </scroll-view>
+
+    <scroll-view
+      class="dish-scroll"
+      scroll-y
+      scroll-with-animation
+      scroll-into-view="{{scrollIntoView}}"
+    >
+      <view
+        wx:for="{{groupedMenu}}"
+        wx:key="categoryId"
+        id="cat-{{item.categoryId}}"
+        class="menu-section"
+        data-category="{{item.categoryId}}"
+      >
+        <view class="section-title">{{item.categoryName}}</view>
+        <view
+          class="dish-card"
+          wx:for="{{item.dishes}}"
+          wx:for-item="dish"
+          wx:key="_id"
+          data-id="{{dish._id}}"
+          bindlongpress="onDishLongPress"
+        >
+          <view class="dish-thumb" bindtap="onDishTap" data-id="{{dish._id}}">
+            <image class="dish-img" src="{{dish.imageUrl || dishPlaceholder}}" mode="aspectFill" />
+          </view>
+          <view class="dish-info" bindtap="onDishTap" data-id="{{dish._id}}">
+            <text class="dish-name">{{dish.name}}</text>
+            <text class="dish-tags text-muted">{{item.categoryName}}</text>
+          </view>
+          <view class="dish-actions" wx:if="{{!editMode && canOrder}}">
+            <ant-stepper
+              min="{{0}}"
+              max="{{99}}"
+              value="{{cart[dish._id] || 0}}"
+              data-id="{{dish._id}}"
+              bindchange="onStepperChange"
+            />
+          </view>
+          <view
+            wx:elif="{{editMode}}"
+            class="dish-edit-btn toolbar-btn-primary"
+            data-id="{{dish._id}}"
+            bindtap="onEditDish"
+          >编辑</view>
+        </view>
+      </view>
+      <view class="scroll-bottom-spacer"></view>
+    </scroll-view>
+  </view>
+
+  <view class="footer-bar" wx:if="{{canOrder}}">
+    <ant-input
+      placeholder="备注：少盐、多辣…"
+      value="{{remark}}"
+      bindchange="onRemarkChange"
+      className="remark-input"
+    />
+    <ant-button type="primary" block bindtap="onSubmit">
+      下单{{cartCount ? ' (' + cartCount + ')' : ''}}
+    </ant-button>
+  </view>
+</view>
+
+<ant-popup visible="{{showCustom}}" position="bottom" showClose="{{true}}" title="自定义菜品" bindclose="onCancelCustom">
+    <view class="popup-body">
+      <ant-input placeholder="想吃什么？" value="{{customName}}" bindchange="onCustomInput" focus="{{true}}" />
+      <ant-button type="primary" block bindtap="onConfirmCustom" style="margin-top:24rpx">加入菜单</ant-button>
+    </view>
+  </ant-popup>
+
+  <ant-popup visible="{{showCategoryPopup}}" position="bottom" showClose="{{true}}" title="{{editingCategory ? '编辑分类' : '新增分类'}}" bindclose="onCloseCategoryPopup">
+    <view class="popup-body">
+      <ant-input placeholder="分类名称" value="{{categoryForm.name}}" bindchange="onCategoryNameInput" />
+      <view class="popup-actions">
+        <ant-button wx:if="{{editingCategory}}" type="default" danger block bindtap="onDeleteCategory">删除分类</ant-button>
+        <ant-button type="primary" block bindtap="onSaveCategory">保存</ant-button>
+      </view>
+    </view>
+  </ant-popup>
+
+  <ant-popup visible="{{showDishPopup}}" position="bottom" showClose="{{true}}" title="{{editingDish ? '编辑菜品' : '新增菜品'}}" bindclose="onCloseDishPopup">
+    <view class="popup-body">
+      <ant-input placeholder="菜品名称" value="{{dishForm.name}}" bindchange="onDishNameInput" />
+      <view class="form-label text-muted">所属分类</view>
+      <ant-selector
+        options="{{categoryOptions}}"
+        value="{{dishForm.categoryId}}"
+        minSelectedCount="{{1}}"
+        bindchange="onDishCategoryChange"
+      />
+      <view class="form-label text-muted">菜品图片</view>
+      <ant-image-upload
+        maxCount="{{1}}"
+        fileList="{{dishImageList}}"
+        onUpload="{{onDishImageUpload}}"
+        bindchange="onDishImageChange"
+      />
+      <view class="popup-actions">
+        <ant-button wx:if="{{editingDish}}" type="default" danger block bindtap="onDeleteDish">删除菜品</ant-button>
+        <ant-button type="primary" block bindtap="onSaveDish">保存</ant-button>
+      </view>
+    </view>
+  </ant-popup>
+
+  <ant-action-sheet
+    visible="{{actionSheetVisible}}"
+    actions="{{actionSheetActions}}"
+    cancelText="取消"
+    bindclose="onActionSheetClose"
+    bindaction="onActionSheetAction"
+  />
+
+<ant-dialog
+  className="menu-dialog"
+  bodyClassName="menu-dialog-body"
+  visible="{{dialogVisible}}"
+  title="{{dialogTitle}}"
+  content="{{dialogContent}}"
+  footer="{{dialogFooter}}"
+  bindclose="onDialogClose"
+  bindbuttontap="onDialogButtonTap"
+/>
+<easter-overlay id="easter-overlay" />

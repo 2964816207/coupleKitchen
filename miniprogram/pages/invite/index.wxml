@@ -1,0 +1,27 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <ant-loading type="spin" color="#ff6b6b" />
+    <text class="text-muted">生成邀请中…</text>
+  </view>
+  <ant-empty
+    wx:elif="{{isPaired}}"
+    title="厨房已满员"
+    message="享受二人食光吧 💑"
+  />
+  <view wx:else class="card invite-card">
+    <text class="title">邀请另一半</text>
+    <text class="text-muted">微信分享或扫码均可加入</text>
+    <image wx:if="{{qrcodeUrl}}" class="qrcode" src="{{qrcodeUrl}}" mode="aspectFit" show-menu-by-longpress />
+    <view wx:else class="qrcode-placeholder">
+      <ant-loading type="spin" color="#ff6b6b" />
+      <text class="text-muted">二维码生成中…</text>
+    </view>
+    <view class="token-box row-inline">
+      <text class="text-muted">邀请码</text>
+      <text class="token">{{inviteToken}}</text>
+      <ant-button size="small" type="default" bindtap="onCopyToken">复制</ant-button>
+    </view>
+    <ant-button type="primary" block open-type="share">分享给微信好友</ant-button>
+    <ant-button type="default" block bindtap="onRefreshQrcode" style="margin-top:24rpx">刷新二维码</ant-button>
+  </view>
+</view>

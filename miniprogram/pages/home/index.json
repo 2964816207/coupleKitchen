@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "情侣厨房",
+  "usingComponents": {
+    "easter-overlay": "../../components/easter-overlay/index",
+    "ant-button": "../../miniprogram_npm/antd-mini/Button/index",
+    "ant-loading": "../../miniprogram_npm/antd-mini/Loading/index",
+    "ant-radio": "../../miniprogram_npm/antd-mini/Radio/index",
+    "ant-radio-group": "../../miniprogram_npm/antd-mini/Radio/RadioGroup/index"
+  }
+}

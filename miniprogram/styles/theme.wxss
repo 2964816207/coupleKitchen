@@ -1,0 +1,97 @@
+/**
+ * 全局粉色主题（Ant Design Mini primary）
+ * 在 page 上覆盖 antd-mini 的 CSS 变量，与 app.json 导航栏 #FF6B6B 一致
+ */
+page {
+  /* 品牌色 token，业务样式可引用 var(--color-primary) */
+  --color-primary: #ff6b6b;
+  --color-primary-light: #ff8e8e;
+  --color-primary-bg: #fff8f5;
+  --color-primary-faded: rgba(255, 107, 107, 0.1);
+  --color-primary-faded-3: rgba(255, 107, 107, 0.3);
+  --color-primary-wathet: #ffe8e8;
+
+  /* antd 品牌色 */
+  --color-brand1: var(--color-primary);
+  --color-brand1-faded: var(--color-primary-faded);
+  --color-brand1-faded-3: var(--color-primary-faded-3);
+  --color-brand2: var(--color-primary);
+  --color-wathet: var(--color-primary-wathet);
+
+  /* Button */
+  --button-color: var(--color-primary);
+  --button-border-color: var(--color-primary);
+  --button-primary-border-color: var(--color-primary);
+  --button-primary-background-color: var(--color-primary);
+  --button-primary-aide-border-color: var(--color-primary-wathet);
+  --button-primary-aide-color: var(--color-primary);
+
+  /* TabBar / Tabs */
+  --tabbar-active-color: var(--color-primary);
+  --tabs-active-color: var(--color-primary);
+  --tabs-active-decorate-color: var(--color-primary);
+
+  /* Calendar */
+  --calendar-selected-color: var(--color-primary);
+  --calendar-selected-end-color: #ffffff;
+
+  /* IndexBar / Progress / Steps */
+  --index-bar-active-color: var(--color-primary);
+  --progress-stroke-color: var(--color-primary);
+  --steps-default-bg: var(--color-primary);
+
+  /* Tag */
+  --tag-primary-color: var(--color-primary);
+  --tag-primary-light-color: var(--color-primary-wathet);
+  --tag-primary-color-faded: var(--color-primary-faded-3);
+
+  /* Checkbox / Radio / Checklist */
+  --checkbox-background-color: var(--color-primary);
+  --checklist-background-color: var(--color-primary);
+  --radio-background-color: var(--color-primary);
+
+  /* Picker / RangePicker */
+  --range-picker-active-color: var(--color-primary);
+  --picker-header-action-color: var(--color-primary);
+
+  /* Selector */
+  --selector-item-active-background: var(--color-primary-wathet);
+  --selector-item-color: var(--color-primary);
+
+  /* Slider / Switch */
+  --slider-default-primary-color: var(--color-primary);
+  --switch-fill: var(--color-primary);
+  --switch-loading-color: var(--color-primary);
+
+  /* NoticeBar primary */
+  --notice-primary-border-color: rgba(255, 107, 107, 0.72);
+  --notice-primary-color: var(--color-primary);
+  --notice-primary-background-color: #ffd6d6;
+
+  /* Result / Pagination / Card / Countdown */
+  --result-success-color: var(--color-primary);
+  --pagination-move-background-color: var(--color-primary);
+  --ant-card-fold-btn-color: var(--color-primary);
+  --ant-countdown-number-bg: var(--color-primary);
+
+  /* SelectContact / NumberInput / Postscript / Footer */
+  --select-contact-search-bar-focus-color: var(--color-primary);
+  --number-key-board-transfer-bg: var(--color-primary);
+  --number-input-caret-color: var(--color-primary);
+  --number-input-quick-text-color: var(--color-primary);
+  --number-input-quick-border-color: var(--color-primary);
+  --postscript-caret-color: var(--color-primary);
+  --footer-link-color: var(--color-primary);
+  --footer-chip-color: var(--color-primary);
+  --footer-chip-background-color: var(--color-primary-wathet);
+
+  /* Terms / RareWords */
+  --terms-protocol-item-color: var(--color-primary);
+  --rare-words-active-color: var(--color-primary);
+
+  /* Bubble / Sender */
+  --bubble-user-background-color: var(--color-primary);
+  --sender-send-color: var(--color-primary);
+  --sender-input-caret-color: var(--color-primary);
+  --sender-focus-border-color: var(--color-primary);
+}

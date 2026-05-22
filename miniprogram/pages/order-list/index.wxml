@@ -1,0 +1,38 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <ant-loading type="spin" color="#ff6b6b" />
+    <text class="text-muted">加载中…</text>
+  </view>
+  <ant-empty
+    wx:elif="{{!orders.length}}"
+    title="还没有订单"
+    message="去点一份吧 🥡"
+  />
+  <view wx:else class="order-list">
+    <view class="card order-card" wx:for="{{orders}}" wx:key="_id">
+      <view class="order-head">
+        <text class="order-no">#{{item.orderNo}}</text>
+        <ant-tag>{{item.statusText}}</ant-tag>
+      </view>
+      <view class="order-body">
+        <text class="order-items">{{item.itemsText}}</text>
+        <text class="order-remark text-muted" wx:if="{{item.remark}}">备注：{{item.remark}}</text>
+      </view>
+      <view class="order-meta">
+        <text class="text-muted">{{item.timeText}}</text>
+        <text class="text-muted order-mine" wx:if="{{item.isMine}}">我点的</text>
+      </view>
+      <view class="order-actions" wx:if="{{item.canCancel}}">
+        <ant-button
+          size="small"
+          inline="{{true}}"
+          type="default"
+          className="order-btn"
+          data-id="{{item._id}}"
+          bindtap="onCancel"
+        >取消订单</ant-button>
+      </view>
+    </view>
+  </view>
+</view>
+<easter-overlay id="easter-overlay" />

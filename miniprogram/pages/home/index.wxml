@@ -1,0 +1,122 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <ant-loading type="spin" color="#ff6b6b" />
+    <text class="text-muted">加载中…</text>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{!user.coupleId}}" class="hero card">
+      <text class="hero-emoji">👩‍🍳❤️👨‍🍳</text>
+      <text class="hero-title">欢迎来到情侣厨房</text>
+      <text class="text-muted hero-desc">一方点单，一方下厨，一起把日子过成热菜</text>
+      <ant-button type="primary" block bindtap="onCreateKitchen">创建我们的厨房</ant-button>
+      <navigator url="/pages/join/index" class="link-join">已有邀请？点击加入</navigator>
+    </view>
+
+    <block wx:elif="{{user.coupleId}}">
+      <view wx:if="{{!isPaired && showInvitePrompt}}" class="card bind-card">
+        <text class="bind-title">厨房已创建，还差一位 TA</text>
+        <text class="text-muted">分享链接或扫码即可加入，也可以先逛逛厨房</text>
+        <view class="bind-actions">
+          <ant-button type="primary" block bindtap="onGoInvite">立即邀请</ant-button>
+          <text class="bind-skip" bindtap="onSkipInvite">暂不邀请，先进入厨房</text>
+          <navigator url="/pages/join/index" class="link-join bind-join">已有邀请？加入其他厨房</navigator>
+        </view>
+      </view>
+
+      <view wx:if="{{!isPaired && !showInvitePrompt}}" class="card bind-card bind-card-compact">
+        <text class="text-muted">还没邀请到 TA？</text>
+        <view class="bind-actions bind-actions-inline">
+          <text class="link-join" bindtap="onGoInvite">去邀请</text>
+          <text class="bind-divider">·</text>
+          <navigator url="/pages/join/index" class="link-join">加入其他厨房</navigator>
+        </view>
+      </view>
+
+      <view wx:if="{{unpairRequest && !unpairRequest.requestedByMe}}" class="card unpair-card">
+        <text class="unpair-title">TA 希望解除配对</text>
+        <text class="text-muted">同意后双方将解除厨房绑定</text>
+        <view class="unpair-actions">
+          <ant-button type="primary" size="small" bindtap="onConfirmUnpair">同意解除</ant-button>
+        </view>
+      </view>
+
+      <view wx:if="{{unpairRequest && unpairRequest.requestedByMe}}" class="card unpair-card">
+        <text class="unpair-title">等待 TA 确认解除配对</text>
+        <text class="text-muted">对方同意后才会解除绑定</text>
+        <view class="unpair-actions">
+          <ant-button type="default" size="small" bindtap="onCancelUnpair">撤销申请</ant-button>
+        </view>
+      </view>
+
+      <view class="card profile-card">
+        <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+          <image
+            wx:if="{{avatarDisplayUrl}}"
+            class="avatar"
+            src="{{avatarDisplayUrl}}"
+            mode="aspectFill"
+            binderror="onAvatarError"
+            catchlongpress="onAvatarEasterLongPress"
+          />
+          <view wx:else class="avatar avatar-placeholder" catchlongpress="onAvatarEasterLongPress">🧑‍🍳</view>
+        </button>
+        <input
+          class="nickname-input"
+          type="nickname"
+          placeholder="{{user.nickname || '点击设置昵称'}}"
+          bindinput="onNicknameInput"
+          bindblur="onNicknameBlur"
+        />
+        <text class="text-muted">{{couple.name || '我们的厨房'}} · {{memberCount}} 人</text>
+        <text wx:if="{{isPaired && !unpairRequest}}" class="link-unpair" bindtap="onRequestUnpair">解除配对</text>
+      </view>
+
+      <view class="card role-card">
+        <text class="role-label">当前身份</text>
+        <ant-radio-group
+          className="role-radio-group"
+          value="{{activeRole}}"
+          options="{{roleOptions}}"
+          position="horizontal"
+          bindchange="onRoleChange"
+        />
+        <text class="text-muted role-hint">随时切换，今天谁做饭谁当主厨</text>
+      </view>
+
+      <view class="nav-grid">
+        <view class="nav-item" data-url="/pages/menu/index" bindtap="onNav">
+          <text class="nav-emoji">📋</text>
+          <text class="nav-text">去点单</text>
+          <text class="nav-sub" wx:if="{{activeRole === 'diner'}}">选菜下单</text>
+          <text class="nav-sub text-muted" wx:else>浏览菜单</text>
+        </view>
+        <view
+          class="nav-item"
+          wx:if="{{activeRole === 'chef'}}"
+          data-url="/pages/menu/index"
+          bindtap="onNav"
+        >
+          <text class="nav-emoji">📖</text>
+          <text class="nav-text">管理菜单</text>
+          <text class="nav-sub">编辑分类菜品</text>
+        </view>
+        <view class="nav-item" data-url="/pages/kitchen/index" bindtap="onNav">
+          <text class="nav-emoji">🔥</text>
+          <text class="nav-text">进厨房</text>
+          <text class="nav-sub" wx:if="{{activeRole === 'chef'}}">待处理 {{pendingCount}}</text>
+          <text class="nav-sub text-muted" wx:else>需切换主厨</text>
+        </view>
+        <view class="nav-item" data-url="/pages/order-list/index" bindtap="onNav">
+          <text class="nav-emoji">📝</text>
+          <text class="nav-text">我的订单</text>
+        </view>
+        <view class="nav-item" data-url="/pages/invite/index" bindtap="onNav">
+          <text class="nav-emoji">💌</text>
+          <text class="nav-text">邀请 TA</text>
+        </view>
+      </view>
+    </block>
+  </block>
+</view>
+<easter-overlay id="easter-overlay" />

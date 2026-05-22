@@ -1,0 +1,9 @@
+<view wx:if="{{visible}}" class="easter-overlay">
+  <view
+    wx:for="{{hearts}}"
+    wx:key="id"
+    class="heart"
+    style="left: {{item.left}}%; animation-delay: {{item.delay}}ms; animation-duration: {{item.duration}}ms; font-size: {{item.size}}rpx;"
+  >{{item.emoji}}</view>
+  <view wx:if="{{toast}}" class="easter-toast {{toastLeaving ? 'easter-toast-out' : ''}}">{{toast}}</view>
+</view>

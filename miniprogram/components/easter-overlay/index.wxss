@@ -1,0 +1,75 @@
+.easter-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10000;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  top: -12%;
+  line-height: 1;
+  opacity: 0.92;
+  animation-name: heart-fall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  will-change: transform;
+}
+
+@keyframes heart-fall {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.6);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+    transform: translateY(8vh) rotate(15deg) scale(1);
+  }
+  100% {
+    transform: translateY(115vh) rotate(360deg) scale(0.85);
+    opacity: 0.15;
+  }
+}
+
+.easter-toast {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  max-width: 80%;
+  padding: 28rpx 40rpx;
+  background: rgba(255, 255, 255, 0.92);
+  color: #ff6b6b;
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 999rpx;
+  box-shadow: 0 12rpx 48rpx rgba(255, 107, 107, 0.25);
+  animation: toast-in 0.45s ease-out;
+}
+
+.easter-toast-out {
+  animation: toast-out 0.35s ease-in forwards;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -40%) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -58%) scale(0.9);
+  }
+}

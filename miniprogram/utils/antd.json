@@ -1,0 +1,15 @@
+{
+  "ant-button": "antd-mini/Button/index",
+  "ant-input": "antd-mini/Input/index",
+  "ant-popup": "antd-mini/Popup/index",
+  "ant-dialog": "antd-mini/Dialog/index",
+  "ant-stepper": "antd-mini/Stepper/index",
+  "ant-image-upload": "antd-mini/ImageUpload/index",
+  "ant-empty": "antd-mini/Empty/index",
+  "ant-loading": "antd-mini/Loading/index",
+  "ant-tag": "antd-mini/Tag/index",
+  "ant-radio": "antd-mini/Radio/index",
+  "ant-radio-group": "antd-mini/Radio/RadioGroup/index",
+  "ant-selector": "antd-mini/Selector/index",
+  "ant-action-sheet": "antd-mini/ActionSheet/index"
+}

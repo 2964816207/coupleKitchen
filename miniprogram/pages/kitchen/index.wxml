@@ -1,0 +1,59 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <ant-loading type="spin" color="#ff6b6b" />
+    <text class="text-muted">加载中…</text>
+  </view>
+  <ant-empty
+    wx:elif="{{!orders.length}}"
+    title="暂无待处理订单"
+    message="等 TA 点单吧 🍳"
+  />
+  <view wx:else class="order-list">
+    <view class="card order-card" wx:for="{{orders}}" wx:key="_id">
+      <view class="order-head">
+        <text class="order-no">#{{item.orderNo}}</text>
+        <ant-tag color="primary">{{item.statusText}}</ant-tag>
+      </view>
+      <view class="order-body">
+        <text class="order-items">{{item.itemsText}}</text>
+        <text class="order-remark text-muted" wx:if="{{item.remark}}">备注：{{item.remark}}</text>
+      </view>
+      <view class="order-meta">
+        <text class="text-muted">{{item.timeText}}</text>
+      </view>
+      <view
+        class="order-actions"
+        wx:if="{{item.status === 'pending' || item.status === 'accepted' || item.status === 'cooking'}}"
+      >
+        <ant-button
+          wx:if="{{item.status === 'pending'}}"
+          size="small"
+          inline="{{true}}"
+          type="primary"
+          className="order-btn"
+          data-id="{{item._id}}"
+          bindtap="onAccept"
+        >接单</ant-button>
+        <ant-button
+          wx:if="{{item.status === 'accepted'}}"
+          size="small"
+          inline="{{true}}"
+          type="default"
+          className="order-btn"
+          data-id="{{item._id}}"
+          bindtap="onCooking"
+        >制作中</ant-button>
+        <ant-button
+          wx:if="{{item.status === 'accepted' || item.status === 'cooking'}}"
+          size="small"
+          inline="{{true}}"
+          type="primary"
+          className="order-btn"
+          data-id="{{item._id}}"
+          bindtap="onDone"
+        >完成</ant-button>
+      </view>
+    </view>
+  </view>
+</view>
+<easter-overlay id="easter-overlay" />

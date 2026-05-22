@@ -1,0 +1,16 @@
+{
+  "navigationBarTitleText": "点单",
+  "usingComponents": {
+    "easter-overlay": "../../components/easter-overlay/index",
+    "ant-action-sheet": "../../miniprogram_npm/antd-mini/ActionSheet/index",
+    "ant-button": "../../miniprogram_npm/antd-mini/Button/index",
+    "ant-dialog": "../../miniprogram_npm/antd-mini/Dialog/index",
+    "ant-empty": "../../miniprogram_npm/antd-mini/Empty/index",
+    "ant-image-upload": "../../miniprogram_npm/antd-mini/ImageUpload/index",
+    "ant-input": "../../miniprogram_npm/antd-mini/Input/index",
+    "ant-loading": "../../miniprogram_npm/antd-mini/Loading/index",
+    "ant-popup": "../../miniprogram_npm/antd-mini/Popup/index",
+    "ant-selector": "../../miniprogram_npm/antd-mini/Selector/index",
+    "ant-stepper": "../../miniprogram_npm/antd-mini/Stepper/index"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "加入厨房",
+  "usingComponents": {
+    "ant-button": "../../miniprogram_npm/antd-mini/Button/index",
+    "ant-input": "../../miniprogram_npm/antd-mini/Input/index"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/join/index"
+  ],
+  "subPackages": [
+    {
+      "root": "pages/invite",
+      "name": "invite",
+      "pages": ["index"]
+    },
+    {
+      "root": "pages/menu",
+      "name": "menu",
+      "pages": ["index"]
+    },
+    {
+      "root": "pages/kitchen",
+      "name": "kitchen",
+      "pages": ["index"]
+    },
+    {
+      "root": "pages/order-list",
+      "name": "order-list",
+      "pages": ["index"]
+    }
+  ],
+  "window": {
+    "backgroundColor": "#FFF8F5",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FF6B6B",
+    "navigationBarTitleText": "情侣厨房",
+    "navigationBarTextStyle": "white"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}
